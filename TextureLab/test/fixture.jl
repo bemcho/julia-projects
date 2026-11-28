@@ -7,11 +7,11 @@ function stepfield()
     m
 end
 
-# sharp checkerboard with a flat patch in the middle rows/cols 8:13
+# sharp checkerboard with a flat patch in the middle rows/cols 9:12
 function patchfield()
     m = Matrix{Float64}(undef, 20, 20)
     for j in 1:20, i in 1:20
-        m[i, j] = (8 <= i <= 13 && 8 <= j <= 13) ? 0.5 : (isodd(i + j) ? 0.0 : 1.0)
+        m[i, j] = (9 <= i <= 12 && 9 <= j <= 12) ? 0.5 : (isodd(i + j) ? 0.0 : 1.0)
     end
     m
 end

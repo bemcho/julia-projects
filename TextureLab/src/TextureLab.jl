@@ -11,9 +11,11 @@ never reads anything it writes.
 module TextureLab
 
 export Frame, load_frame, load_frames, load_config,
-       sharpness, seam_mask, Region, regions
+       sharpness, seam_mask, Region, regions,
+       soft_mask, analyse, render_report
 
 include("load.jl")
 include("sharpness.jl")
+include("report.jl")
 
 end # module
