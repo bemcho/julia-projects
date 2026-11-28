@@ -29,10 +29,11 @@ function sharpness(frame::Frame)
     lap = zeros(Float64, rows, cols)
     for j in 1:cols, i in 1:rows
         c = g[i, j]
-        u = i > 1 ? g[i-1, j] : c
-        d = i < rows ? g[i+1, j] : c
-        l = j > 1 ? g[i, j-1] : c
-        r = j < cols ? g[i, j+1] : c
+        # Mirror at the border so a frame's edge does not invent a sharpness step.
+        u = rows == 1 ? c : (i == 1 ? g[2, j] : (i == rows ? g[rows-1, j] : g[i-1, j]))
+        d = rows == 1 ? c : (i == rows ? g[rows-1, j] : (i == 1 ? g[2, j] : g[i+1, j]))
+        l = cols == 1 ? c : (j == 1 ? g[i, 2] : (j == cols ? g[i, cols-1] : g[i, j-1]))
+        r = cols == 1 ? c : (j == cols ? g[i, cols-1] : (j == 1 ? g[i, 2] : g[i, j+1]))
         lap[i, j] = u + d + l + r - 4c
     end
     return abs.(lap)

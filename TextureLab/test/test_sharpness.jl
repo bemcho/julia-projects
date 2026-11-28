@@ -29,3 +29,12 @@ end
     @test rs[1].cols == 2:4
     @test rs[1].kind == :seam
 end
+
+@testset "seam_mask does not flag the image border" begin
+    k = Float64[isodd(i + j) ? 0.0 : 1.0 for i in 1:12, j in 1:12]
+    s = TextureLab.sharpness(TextureLab.Frame("k", k))
+    mask = TextureLab.seam_mask(s; threshold = 0.05)
+    @test !any(mask[1, :]) && !any(mask[end, :])
+    @test !any(mask[:, 1]) && !any(mask[:, end])
+end
+
