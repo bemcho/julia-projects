@@ -38,7 +38,7 @@ Outputs, outside the game repo:
 
 - `report.md` — the counts and a ranked list of findings;
 - `metrics.json` — the counts, for diffing two runs;
-- `plots/sharpness.png` and `plots/annotated.png` per frame.
+- `plots/<frame>/sharpness.png` and `plots/<frame>/annotated.png` per frame.
 
 ## Thresholds
 

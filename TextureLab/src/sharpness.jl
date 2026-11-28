@@ -8,6 +8,7 @@ turns any bit mask into bounding boxes.
 """
 
 import ImageFiltering
+import Statistics: var
 
 """A flagged rectangle: `rows`/`cols` are 1-based bounds, `kind` is `:seam` or `:soft`."""
 struct Region
@@ -20,8 +21,11 @@ end
 """
     sharpness(frame) -> Matrix{Float64}
 
-Per-pixel detail score, `abs(Laplacian)`, `>= 0`. Replicates the image at its
-border so a constant frame scores exactly 0 everywhere.
+Local variance of the discrete Laplacian over a ~7 px window — the spec's
+metric: high on detail and texture, 0 on flat ground, and (unlike the raw
+|Laplacian|) never a zero-valley at a blurred edge, so a defocused edge is not
+"locally softer" than its neighbourhood. Mirrors at the border so a frame's
+edge does not invent a sharpness step.
 """
 function sharpness(frame::Frame)
     g = frame.gray
@@ -36,7 +40,7 @@ function sharpness(frame::Frame)
         r = cols == 1 ? c : (j == cols ? g[i, cols-1] : (j == 1 ? g[i, 2] : g[i, j+1]))
         lap[i, j] = u + d + l + r - 4c
     end
-    return abs.(lap)
+    return ImageFiltering.mapwindow(var, lap, (3, 3))
 end
 
 """`true` where the gradient magnitude of `sharp` exceeds `threshold`."""
@@ -49,6 +53,17 @@ function seam_mask(sharp::Matrix{Float64}; threshold::Float64)
         j < cols && (g += (sharp[i, j+1] - sharp[i, j])^2)
         mask[i, j] = sqrt(g) > threshold
     end
+    _clear_border!(mask)
+    return mask
+end
+
+# The variance window's padding makes the outer ~3 px unreliable, and a frame's
+# edge is never a texture defect, so neither detector flags it.
+function _clear_border!(mask::BitMatrix)
+    rows, cols = size(mask)
+    m = min(3, rows, cols)
+    mask[1:m, :] .= false; mask[end-m+1:end, :] .= false
+    mask[:, 1:m] .= false; mask[:, end-m+1:end] .= false
     return mask
 end
 

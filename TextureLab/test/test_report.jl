@@ -8,6 +8,12 @@ include("fixture.jl")
     @test !any(TextureLab.soft_mask(uniform; threshold = 0.1))
 end
 
+@testset "a smoothly blurred edge produces no findings at defaults" begin
+    r = TextureLab.analyse([TextureLab.Frame("blur.png", blurfield())])
+    @test r["seams"] == 0
+    @test r["soft_patches"] == 0
+end
+
 @testset "analyse summarises a flat field" begin
     r = TextureLab.analyse([TextureLab.Frame("a.png", fill(0.5, 16, 16))])
     @test r["frames"] == 1

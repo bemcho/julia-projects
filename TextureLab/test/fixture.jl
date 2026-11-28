@@ -15,3 +15,12 @@ function patchfield()
     end
     m
 end
+
+# a smoothly blurred step edge — no sharp discontinuity anywhere
+function blurfield()
+    m = Matrix{Float64}(undef, 20, 20)
+    for j in 1:20, i in 1:20
+        m[i, j] = 0.5 + 0.5 * tanh((j - 10.5) / 1.0)
+    end
+    m
+end

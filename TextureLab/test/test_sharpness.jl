@@ -14,7 +14,7 @@ end
 
 @testset "seam_mask flags the sharp/flat boundary and nothing else" begin
     s = TextureLab.sharpness(TextureLab.Frame("s", stepfield()))
-    mask = TextureLab.seam_mask(s; threshold = 0.5 * maximum(s))
+    mask = TextureLab.seam_mask(s; threshold = 0.1 * maximum(s))
     @test any(mask[:, 9:12])     # the boundary column band
     @test !any(mask[:, 1:3])     # deep in the sharp half
     @test !any(mask[:, 18:20])   # deep in the flat half

@@ -12,7 +12,8 @@ import Statistics: median
 """`true` where `sharp` is more than `threshold` below its local median (a ~9 px window)."""
 function soft_mask(sharp::Matrix{Float64}; threshold::Float64)
     med = ImageFiltering.mapwindow(median, sharp, (9, 9))
-    return sharp .< (med .- threshold)
+    mask = sharp .< (med .- threshold)
+    return _clear_border!(mask)
 end
 
 """
@@ -30,12 +31,15 @@ function analyse(frames::Vector{Frame}; config::Dict{String,Any} = Dict{String,A
     nsoft = 0
     for frame in frames
         s = sharpness(frame)
-        for r in regions(seam_mask(s; threshold = seam_threshold); kind = :seam, sharp = s)
+        sm = seam_mask(s; threshold = seam_threshold)
+        om = soft_mask(s; threshold = soft_threshold)
+        om .&= .!sm          # a seam band is a discontinuity, not a soft patch
+        for r in regions(sm; kind = :seam, sharp = s)
             nseams += 1
             push!(findings, (frame = frame.name, rows = r.rows, cols = r.cols,
                              score = r.score, kind = :seam))
         end
-        for r in regions(soft_mask(s; threshold = soft_threshold); kind = :soft, sharp = s)
+        for r in regions(om; kind = :soft, sharp = s)
             nsoft += 1
             push!(findings, (frame = frame.name, rows = r.rows, cols = r.cols,
                              score = r.score, kind = :soft))
