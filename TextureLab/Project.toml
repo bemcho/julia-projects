@@ -1,0 +1,15 @@
+name = "TextureLab"
+uuid = "137b233c-002c-49e4-958d-9b4990821f1c"
+version = "0.1.0"
+
+[deps]
+FileIO = "5789e2e9-d7fb-5bc7-8068-2c6fae9b9549"
+ImageCore = "a09fc81d-aa75-5fe9-8630-4744c3626534"
+ImageFiltering = "6a3955dd-da59-5b1f-98d4-e7296123deb5"
+ImageIO = "82e4d734-157c-48bb-816b-45c225c6df19"
+
+[compat]
+FileIO = "1.20.0"
+ImageCore = "0.10.5"
+ImageFiltering = "0.7.12"
+ImageIO = "0.6.10"

@@ -1,0 +1,17 @@
+"""
+    TextureLab
+
+Read rendered PNG frames of the Bevy world and report texture-quality defects —
+sharpness seams (resolution mismatch / misalignment edges) and anomalously soft
+patches — with annotated plots.
+
+The tool is pure analysis over PNG files: it captures nothing and the game
+never reads anything it writes.
+"""
+module TextureLab
+
+export Frame, load_frame, load_frames, load_config
+
+include("load.jl")
+
+end # module
