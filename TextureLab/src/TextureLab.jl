@@ -10,8 +10,10 @@ never reads anything it writes.
 """
 module TextureLab
 
-export Frame, load_frame, load_frames, load_config
+export Frame, load_frame, load_frames, load_config,
+       sharpness, seam_mask, Region, regions
 
 include("load.jl")
+include("sharpness.jl")
 
 end # module
