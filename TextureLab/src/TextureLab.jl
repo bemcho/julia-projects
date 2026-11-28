@@ -12,10 +12,11 @@ module TextureLab
 
 export Frame, load_frame, load_frames, load_config,
        sharpness, seam_mask, Region, regions,
-       soft_mask, analyse, render_report
+       soft_mask, analyse, render_report, write_plots
 
 include("load.jl")
 include("sharpness.jl")
 include("report.jl")
+include("plots.jl")
 
 end # module
