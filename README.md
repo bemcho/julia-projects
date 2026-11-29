@@ -1,17 +1,33 @@
-# JuliaWorld
+# julia-projects
 
-Julia tooling for the Roadside-Picnic Bevy game. One directory per tool; each has its own
-`Project.toml` and test suite. Nothing here is read by the game at runtime.
+Julia tooling for the *Roadside Picnic* Bevy game. Each tool is its own
+repository, kept here as a git submodule, with its own `Project.toml` and test
+suite. Nothing here is read by the game at runtime.
 
-| Tool | What it does |
-|---|---|
-| `TerrainLab/` | Reads a dumped terrain field and reports slope, drainage, reachability and sightlines with PNG plots. |
+Clone everything:
+
+```bash
+git clone --recurse-submodules git@github.com:bemcho/julia-projects.git
+```
+
+…or just one tool:
+
+```bash
+git clone git@github.com:bemcho/terrain-lab.git
+git clone git@github.com:bemcho/texture-lab.git
+```
+
+| Tool | Repo | What it does |
+|---|---|---|
+| `TerrainLab/` | [terrain-lab](https://github.com/bemcho/terrain-lab) | Reads a dumped terrain field and reports slope, drainage, reachability and sightlines with PNG plots. |
+| `TextureLab/` | [texture-lab](https://github.com/bemcho/texture-lab) | Detects texture-quality defects (sharpness seams, soft patches) in rendered game frames. |
 
 Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
 
 ## Conventions
 
-- Run a tool's tests from the repo root: `julia --project=<Tool> <Tool>/test/runtests.jl`.
+- Run a tool's tests from the umbrella root: `julia --project=<Tool> <Tool>/test/runtests.jl`.
 - Tools never write into the game checkout; data crosses the boundary as files the game's own
   code produces.
-- No threshold lives only in Julia: numbers come from the dump's `meta.json` or an explicit config.
+- No runtime threshold lives only in Julia: numbers come from the dump's `meta.json`, the
+  frames' config, or an explicit config file.
