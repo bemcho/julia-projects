@@ -26,6 +26,8 @@ Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not
 
 ## Conventions
 
+- [`todo-issues.md`](todo-issues.md) is the work queue of known defects in these tools: record any you
+  find, read it before using or changing a tool, and delete an entry in the commit that fixes it.
 - Run a tool's tests from the umbrella root: `julia --project=<Tool> <Tool>/test/runtests.jl`.
 - Tools never write into the game checkout; data crosses the boundary as files the game's own
   code produces.
