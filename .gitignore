@@ -2,3 +2,6 @@ Manifest.toml
 *.cov
 .superpowers/
 TerrainLab/out/
+
+# remote-pi extension state (per-machine, per-directory)
+.pi/
