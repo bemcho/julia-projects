@@ -7,3 +7,6 @@
 [submodule "TraceLab"]
 	path = TraceLab
 	url = git@github.com:bemcho/trace-lab.git
+[submodule "VramLab"]
+	path = VramLab
+	url = git@github.com:bemcho/vram-lab.git
