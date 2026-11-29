@@ -16,3 +16,6 @@
 [submodule "PrefillLab"]
 	path = PrefillLab
 	url = git@github.com:bemcho/prefill-lab.git
+[submodule "RouteLab"]
+	path = RouteLab
+	url = git@github.com:bemcho/route-lab.git
