@@ -1,0 +1,6 @@
+[submodule "TerrainLab"]
+	path = TerrainLab
+	url = git@github.com:bemcho/terrain-lab.git
+[submodule "TextureLab"]
+	path = TextureLab
+	url = git@github.com:bemcho/texture-lab.git
