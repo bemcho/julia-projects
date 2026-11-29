@@ -4,3 +4,6 @@
 [submodule "TextureLab"]
 	path = TextureLab
 	url = git@github.com:bemcho/texture-lab.git
+[submodule "TraceLab"]
+	path = TraceLab
+	url = git@github.com:bemcho/trace-lab.git
