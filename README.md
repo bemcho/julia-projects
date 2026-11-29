@@ -17,6 +17,8 @@ git clone git@github.com:bemcho/terrain-lab.git
 git clone git@github.com:bemcho/texture-lab.git
 git clone git@github.com:bemcho/trace-lab.git
 git clone git@github.com:bemcho/vram-lab.git
+git clone git@github.com:bemcho/spot-lab.git
+git clone git@github.com:bemcho/prefill-lab.git
 ```
 
 | Tool | Repo | What it does |
@@ -25,6 +27,8 @@ git clone git@github.com:bemcho/vram-lab.git
 | `TextureLab/` | [texture-lab](https://github.com/bemcho/texture-lab) | Detects texture-quality defects (sharpness seams, soft patches) in rendered game frames. |
 | `TraceLab/` | [trace-lab](https://github.com/bemcho/trace-lab) | Reads Bevy `trace_chrome` traces and the game's `--trace-frames` CSV: frame times per run and window, span costs, P-state split, changepoints, scan landings. |
 | `VramLab/` | [vram-lab](https://github.com/bemcho/vram-lab) | Fits GPU VRAM per file byte by asset class from the scans' GLBs, and ledgers what each `--vram` tier holds. |
+| `SpotLab/` | [spot-lab](https://github.com/bemcho/spot-lab) | Searches a relief for the flattest spot a human picked by eye, and reports whether it beats them. |
+| `PrefillLab/` | [prefill-lab](https://github.com/bemcho/prefill-lab) | Searches the UHD prefill permutation against the game's distance-squared order with GRASP and Tabu. |
 
 Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
 

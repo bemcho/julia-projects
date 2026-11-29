@@ -10,3 +10,9 @@
 [submodule "VramLab"]
 	path = VramLab
 	url = git@github.com:bemcho/vram-lab.git
+[submodule "SpotLab"]
+	path = SpotLab
+	url = git@github.com:bemcho/spot-lab.git
+[submodule "PrefillLab"]
+	path = PrefillLab
+	url = git@github.com:bemcho/prefill-lab.git
