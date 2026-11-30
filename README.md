@@ -20,6 +20,8 @@ git clone git@github.com:bemcho/vram-lab.git
 git clone git@github.com:bemcho/spot-lab.git
 git clone git@github.com:bemcho/prefill-lab.git
 git clone git@github.com:bemcho/route-lab.git
+git clone git@github.com:bemcho/collider-lab.git
+git clone git@github.com:bemcho/rock-lab.git
 ```
 
 | Tool | Repo | What it does |
@@ -31,6 +33,8 @@ git clone git@github.com:bemcho/route-lab.git
 | `SpotLab/` | [spot-lab](https://github.com/bemcho/spot-lab) | Searches a relief for the flattest spot a human picked by eye, and reports whether it beats them. |
 | `PrefillLab/` | [prefill-lab](https://github.com/bemcho/prefill-lab) | Searches the UHD prefill permutation against the game's distance-squared order with GRASP and Tabu. |
 | `RouteLab/` | [route-lab](https://github.com/bemcho/route-lab) | Measures route turn radii and swept-body excursion, and optimises waypoints with Harmony Search. |
+| `ColliderLab/` | [collider-lab](https://github.com/bemcho/collider-lab) | Audits whether a model's collider pillars seal it against a body, and reports the widest gap a body walks through. |
+| `RockLab/` | [rock-lab](https://github.com/bemcho/rock-lab) | Measures rock placement against its own density targets and searches a better one with Extremal Optimization and SA. |
 
 Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
 

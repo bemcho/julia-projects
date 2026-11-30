@@ -19,3 +19,9 @@
 [submodule "RouteLab"]
 	path = RouteLab
 	url = git@github.com:bemcho/route-lab.git
+[submodule "ColliderLab"]
+	path = ColliderLab
+	url = git@github.com:bemcho/collider-lab.git
+[submodule "RockLab"]
+	path = RockLab
+	url = git@github.com:bemcho/rock-lab.git
