@@ -31,3 +31,12 @@
 [submodule "RampLab"]
 	path = RampLab
 	url = git@github.com:bemcho/ramp-lab.git
+[submodule "BroadphaseLab"]
+	path = BroadphaseLab
+	url = git@github.com:bemcho/broadphase-lab.git
+[submodule "UploadLab"]
+	path = UploadLab
+	url = git@github.com:bemcho/upload-lab.git
+[submodule "LODLab"]
+	path = LODLab
+	url = git@github.com:bemcho/lod-lab.git

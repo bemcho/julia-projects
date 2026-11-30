@@ -24,6 +24,9 @@ git clone git@github.com:bemcho/collider-lab.git
 git clone git@github.com:bemcho/rock-lab.git
 git clone git@github.com:bemcho/hitch-lab.git
 git clone git@github.com:bemcho/ramp-lab.git
+git clone git@github.com:bemcho/broadphase-lab.git
+git clone git@github.com:bemcho/upload-lab.git
+git clone git@github.com:bemcho/lod-lab.git
 ```
 
 | Tool | Repo | What it does |
@@ -39,6 +42,9 @@ git clone git@github.com:bemcho/ramp-lab.git
 | `RockLab/` | [rock-lab](https://github.com/bemcho/rock-lab) | Measures rock placement against its own density targets and searches a better one with Extremal Optimization and SA. |
 | `HitchLab/` | [hitch-lab](https://github.com/bemcho/hitch-lab) | Flags unfamiliar frame-time hitches with negative selection, after learning what a normal run looks like. |
 | `RampLab/` | [ramp-lab](https://github.com/bemcho/ramp-lab) | Maps the Pareto front of haul-road centrelines (length, cut, fill, grade, turn) the scalarised planner hides. |
+| `BroadphaseLab/` | [broadphase-lab](https://github.com/bemcho/broadphase-lab) | Counts the collider transforms and tests a spatial index would save, on the real 139k-pillar dump. |
+| `UploadLab/` | [upload-lab](https://github.com/bemcho/upload-lab) | Splits the frame-time tail into scan uploads and models spreading an upload over k frames. |
+| `LODLab/` | [lod-lab](https://github.com/bemcho/lod-lab) | Measures what each LOD tier delivers in triangles per projected pixel at its own swap distance. |
 
 Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
 
