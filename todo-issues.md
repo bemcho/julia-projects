@@ -26,3 +26,14 @@ fix.
 - **Found:** 2026-12-01, during the same catalogue work.
 - **Fix:** read the Zone tiers' swap distances (add them to the game's world dump or to LODLab's
   table) so the tiers are scored like the plant and tree tiers.
+
+## ColliderLab has no "reachable roofed interior" query
+
+- **What:** finding the most-roofed walkable cell inside a building that can be reached on foot
+  from outside (where a cobweb anomaly hides) needed a one-off scratch script over the
+  colliders dump (`target/world-dump/colliders.csv` of roadside-picnic-overwatch).
+- **Found:** 2026-12-01, while choosing the three cobweb rows of the anomaly scatter
+  (branch `zone-placement-rows`; rows in `src/zone/scatter/rows.rs`).
+- **Fix:** add a ColliderLab query: per site, walkable cells ranked by roof cover, filtered to
+  those connected to open ground, so the cobweb spots can be rechecked when a site's scan changes.
+
