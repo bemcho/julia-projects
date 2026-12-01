@@ -48,7 +48,7 @@ git clone git@github.com:bemcho/dressing-lab.git
 | `LODLab/` | [lod-lab](https://github.com/bemcho/lod-lab) | Measures what each LOD tier delivers in triangles per projected pixel at its own swap distance. |
 | `DressingLab/` | [dressing-lab](https://github.com/bemcho/dressing-lab) | Places the Zone's ambient dressing so every anomaly's tell is in sight before a route reaches it (coverage, then view, then density) and writes the rows the game bakes. |
 
-Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
+Design and plans live in `~/Projects/agentic/superpowers-docs/julia-projects/` (specs and plans), not in this repo.
 
 ## Conventions
 
