@@ -27,6 +27,7 @@ git clone git@github.com:bemcho/ramp-lab.git
 git clone git@github.com:bemcho/broadphase-lab.git
 git clone git@github.com:bemcho/upload-lab.git
 git clone git@github.com:bemcho/lod-lab.git
+git clone git@github.com:bemcho/dressing-lab.git
 ```
 
 | Tool | Repo | What it does |
@@ -45,6 +46,7 @@ git clone git@github.com:bemcho/lod-lab.git
 | `BroadphaseLab/` | [broadphase-lab](https://github.com/bemcho/broadphase-lab) | Counts the collider transforms and tests a spatial index would save, on the real 139k-pillar dump. |
 | `UploadLab/` | [upload-lab](https://github.com/bemcho/upload-lab) | Splits the frame-time tail into scan uploads and models spreading an upload over k frames. |
 | `LODLab/` | [lod-lab](https://github.com/bemcho/lod-lab) | Measures what each LOD tier delivers in triangles per projected pixel at its own swap distance. |
+| `DressingLab/` | [dressing-lab](https://github.com/bemcho/dressing-lab) | Places the Zone's ambient dressing so every anomaly's tell is in sight before a route reaches it (coverage, then view, then density) and writes the rows the game bakes. |
 
 Design and plans live in `~/Projects/agentic/JuliaWorld/` (specs and plans), not in this repo.
 

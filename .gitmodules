@@ -40,3 +40,6 @@
 [submodule "LODLab"]
 	path = LODLab
 	url = git@github.com:bemcho/lod-lab.git
+[submodule "DressingLab"]
+	path = DressingLab
+	url = git@github.com:bemcho/dressing-lab.git
