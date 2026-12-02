@@ -37,3 +37,17 @@ fix.
 - **Fix:** add a ColliderLab query: per site, walkable cells ranked by roof cover, filtered to
   those connected to open ground, so the cobweb spots can be rechecked when a site's scan changes.
 
+## MazeLab's 2 m grid reads the crater seal as open
+
+- **What:** with the ramp grinder (anomaly 39) on watch, MazeLab still reaches the Golden Sphere:
+  it reads a 6-8 m strip between the grinder and the seal's bald (40), at about (-1240, 88), as
+  walkable ground under 45 degrees. The game's own `the_sphere_is_reached_only_past_the_ramp_grinder`
+  (player/orders.rs, green) says every walk passes within the grinder's 4.8 m.
+- **How it shows:** `sphere_sealed` is false in every MazeLab report (a findings line says so);
+  the real-dump test no longer asserts it.
+- **Where:** `MazeLab/src/raster.jl` (`_rasterize_ground!`: grade by central difference on the
+  2 m height grid; pillars dropped against `mesh_height_at`, not the ramp's cut).
+- **Found:** 2026-12-02, building MazeLab (Zone-as-a-maze phase 1, branch `maze-lab`).
+- **Fix:** rasterize the crater at 1 m, or take the grade from the game's own planner rule
+  (`orders.rs`' crater solids at the height each leg is walked on), then assert `sphere_sealed`
+  again in `test/test_real.jl`.

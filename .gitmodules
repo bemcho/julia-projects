@@ -43,3 +43,6 @@
 [submodule "DressingLab"]
 	path = DressingLab
 	url = git@github.com:bemcho/dressing-lab.git
+[submodule "MazeLab"]
+	path = MazeLab
+	url = git@github.com:bemcho/maze-lab.git

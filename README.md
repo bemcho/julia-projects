@@ -28,6 +28,7 @@ git clone git@github.com:bemcho/broadphase-lab.git
 git clone git@github.com:bemcho/upload-lab.git
 git clone git@github.com:bemcho/lod-lab.git
 git clone git@github.com:bemcho/dressing-lab.git
+git clone git@github.com:bemcho/maze-lab.git
 ```
 
 | Tool | Repo | What it does |
@@ -47,6 +48,7 @@ git clone git@github.com:bemcho/dressing-lab.git
 | `UploadLab/` | [upload-lab](https://github.com/bemcho/upload-lab) | Splits the frame-time tail into scan uploads and models spreading an upload over k frames. |
 | `LODLab/` | [lod-lab](https://github.com/bemcho/lod-lab) | Measures what each LOD tier delivers in triangles per projected pixel at its own swap distance. |
 | `DressingLab/` | [dressing-lab](https://github.com/bemcho/dressing-lab) | Places the Zone's ambient dressing so every anomaly's tell is in sight before a route reaches it (coverage, then view, then density) and writes the rows the game bakes. |
+| `MazeLab/` | [maze-lab](https://github.com/bemcho/maze-lab) | Measures whether the Zone is a maze with several ways through (distinct ways by the keep-apart rule, chokes, min-cut, story legs against their own line, open fields, dead ends, sealed pockets) and proposes appended anomaly rows and prop walls that trip the obvious lines. |
 
 Design and plans live in `~/Projects/agentic/superpowers-docs/julia-projects/` (specs and plans), not in this repo.
 
